@@ -7,6 +7,7 @@
 <meta name="description" content="Small, tested starter kits that take agents built on the Claude Agent SDK from tutorial to production: budgets, circuit breakers, tool policies, audit logs, evals and deployment. No framework.">
 <link rel="canonical" href="https://forgekits.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="avatar.png">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
@@ -14,7 +15,13 @@
 <meta property="og:title" content="forgekits – Production kits for AI agents">
 <meta property="og:description" content="Small, tested starter kits for the Claude Agent SDK: a free Lite kit (TypeScript and Python, MIT) and a Pro kit with budgets, circuit breaker, tool policy, audit log, evals and deployment recipes.">
 <meta property="og:url" content="https://forgekits.github.io/">
+<meta property="og:site_name" content="forgekits">
+<meta property="og:image" content="https://forgekits.github.io/avatar.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:image:alt" content="forgekits logo: the letters fk on an orange square">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:image" content="https://forgekits.github.io/avatar.png">
 <style>
 :root{
   --bg:#f7f7f5;--surface:#ffffff;--text:#1b1b1f;--muted:#5c5f66;--border:#e3e4e8;
@@ -132,7 +139,7 @@ footer.site a{color:var(--text)}
     <div class="facts">
       <span>Lite is MIT licensed</span>
       <span>TypeScript and Python</span>
-      <span>Over 200 unit tests across the kits, none needs an API key</span>
+      <span>Over 180 unit tests across the kits, none needs an API key</span>
       <span>CI on Linux and Windows</span>
     </div>
   </div>
@@ -162,7 +169,7 @@ footer.site a{color:var(--text)}
 <section id="lite">
   <div class="wrap">
     <h2>Start with the Lite kit</h2>
-    <p class="lede">What you would write in the first two days anyway, already written and tested. About 750 lines of commented code. Clone it, read it, delete what you do not need.</p>
+    <p class="lede">What you would write in the first two days anyway, already written and tested. About 860 lines of commented TypeScript, or about 1,000 lines of Python. Clone it, read it, delete what you do not need.</p>
     <div class="cols">
       <div>
         <h3>What is in the box</h3>
@@ -173,13 +180,13 @@ footer.site a{color:var(--text)}
           <li><strong>Report</strong>: a flat summary with cost, tokens and per-model usage, and one sentence that explains a failure. An invalid API key is reported as a failure, not as success.</li>
           <li><strong>CLI, tests and CI</strong>: answer on stdout, report on stderr; unit tests that never call the API; GitHub Actions on Linux and Windows.</li>
         </ul>
-        <p class="small muted">Requirements: Node.js 20 or later, or Python 3.10 or later, and an Anthropic API key.</p>
+        <p class="small muted">Requirements: Node.js 22.12 or later, or Python 3.10 or later, and an Anthropic API key.</p>
       </div>
       <div>
         <h3>TypeScript</h3>
 <pre><code>git clone https://github.com/forgekits/agent-sdk-kit-lite my-agent &amp;&amp; cd my-agent
 npm ci
-npm run check           # typecheck + 46 unit tests, no API key needed
+npm run check           # typecheck + 57 unit tests, no API key needed
 cp .env.example .env    # ANTHROPIC_API_KEY=sk-ant-...
 npm run agent -- "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</code></pre>
         <h3 style="margin-top:1.25rem">Python</h3>
@@ -217,7 +224,7 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
           <tr><td>Docker, Compose, Fly.io and systemd recipes, operations handbook</td><td class="c no">–</td><td class="c yes">yes</td></tr>
           <tr><td>Languages</td><td class="c">TypeScript, Python</td><td class="c">TypeScript<br><span class="small muted">Python planned</span></td></tr>
           <tr><td>License</td><td class="c">MIT</td><td class="c">Commercial, one-time</td></tr>
-          <tr><td>Unit tests, all without an API key</td><td class="c">46 (TS), 50 (Python)</td><td class="c">107</td></tr>
+          <tr><td>Unit tests, all without an API key</td><td class="c">57 (TS), 57 (Python)</td><td class="c">129<br><span class="small muted">including the 57 from Lite</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -239,15 +246,15 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
       </div>
     </div>
     <div class="notice" role="status">
-      <p><strong>Not on sale yet.</strong> Version 0.2.0 is complete and covered by 107 unit tests. The store opens shortly; until then, the Lite kit is the best place to start.</p>
+      <p><strong>Not on sale yet.</strong> Version 0.2.0 is complete and covered by 129 unit tests. The store opens shortly; until then, the Lite kit is the best place to start.</p>
       <p><a href="https://github.com/forgekits/agent-sdk-kit-lite">Watch the Lite repository</a> to be notified when Pro is released.</p>
     </div>
     <h3>Honest limits</h3>
     <ul class="plain">
-      <li>The confirm path of the tool policy and the eval suite have been tested with a fake runner, not yet against the live API. The changelog says exactly what changed and when.</li>
+      <li>The kits are verified by unit tests that put a fake runner in place of the SDK. A complete run against the live API has not been made yet; that includes the confirm path of the tool policy, resumed conversations and the eval suite. The Docker image is built and health-checked in CI; the Fly.io and systemd recipes have not been deployed for real. The changelog says exactly what changed and when.</li>
       <li>Pro is TypeScript only. It needs Node.js 22.13 or later for <code>node:sqlite</code>.</li>
       <li>The Pro kit is a template you fork and edit, not a package you install. You keep <code>src/pro/</code> as is and wire your tools and service around it.</li>
-      <li>Do not resell the kit itself. Everything you build with it is yours.</li>
+      <li>Do not resell the kit itself, and keep its source code private. You can ship and host everything you build with it, but you cannot publish a repository that contains the Pro files.</li>
     </ul>
   </div>
 </section>
@@ -265,11 +272,11 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
     </details>
     <details>
       <summary>How are the claims on this page verified?</summary>
-      <p>Every feature named here is covered by a unit test that runs in CI without an API key: 46 tests in the TypeScript Lite kit, 50 in the Python Lite kit, 107 in Pro. The Lite test suites are public; run <code>npm run check</code> or <code>pytest -q</code> after cloning.</p>
+      <p>Every feature named here is covered by a unit test that runs in CI without an API key: 57 tests in the TypeScript Lite kit, 57 in the Python Lite kit, 129 in Pro (which include the 57 from Lite). The Lite test suites are public; run <code>npm run check</code> or <code>pytest -q</code> after cloning.</p>
     </details>
     <details>
       <summary>What does the Pro license allow?</summary>
-      <p>Use in any number of your own products, commercial or not, by the licensed people (one for Solo, up to five for Team). You may not resell or redistribute the kit itself. Updates are included for 12 months after purchase; the kit keeps working after that.</p>
+      <p>Use in any number of your own products and in work for clients, commercial or not, by the licensed people (one for Solo, up to five for Team). You may not resell or redistribute the kit itself, and its source code must not be made public, for example in a public repository. Updates are included for 12 months after purchase; you keep every version you received, and the kit keeps working after that. The full text is the <code>LICENSE</code> file in the repository.</p>
     </details>
     <details>
       <summary>Is there a Python version of Pro?</summary>
