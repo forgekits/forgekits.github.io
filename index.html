@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>forgekits – Production kits for AI agents</title>
-<meta name="description" content="Small, tested starter kits that take agents built on the Claude Agent SDK from tutorial to production: budgets, circuit breakers, tool policies, audit logs, evals and deployment. No framework.">
+<meta name="description" content="Small, tested starter kits that take Claude Agent SDK agents to production: budgets, circuit breakers, tool policies, audit logs, evals. No framework.">
 <link rel="canonical" href="https://forgekits.github.io/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="avatar.png">
@@ -80,7 +80,9 @@ ul.plain li{margin:.35rem 0}
 table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.95rem}
 th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
 th{font-weight:600;background:var(--code-bg)}
-tr:last-child td{border-bottom:0}
+tbody th{font-weight:400;background:none}
+tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 td.c{text-align:center;white-space:nowrap}
 .yes{color:var(--ok);font-weight:700}
 .no{color:var(--muted)}
@@ -184,13 +186,13 @@ footer.site a{color:var(--text)}
       </div>
       <div>
         <h3>TypeScript</h3>
-<pre><code>git clone https://github.com/forgekits/agent-sdk-kit-lite my-agent &amp;&amp; cd my-agent
+<pre tabindex="0"><code>git clone https://github.com/forgekits/agent-sdk-kit-lite my-agent &amp;&amp; cd my-agent
 npm ci
 npm run check           # typecheck + 57 unit tests, no API key needed
 cp .env.example .env    # ANTHROPIC_API_KEY=sk-ant-...
 npm run agent -- "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</code></pre>
         <h3 style="margin-top:1.25rem">Python</h3>
-<pre><code>git clone https://github.com/forgekits/agent-sdk-kit-lite-py my-agent &amp;&amp; cd my-agent
+<pre tabindex="0"><code>git clone https://github.com/forgekits/agent-sdk-kit-lite-py my-agent &amp;&amp; cd my-agent
 python -m venv .venv &amp;&amp; source .venv/bin/activate
 pip install -e ".[dev]"
 ruff check . &amp;&amp; mypy &amp;&amp; pytest -q    # no API key needed
@@ -204,27 +206,28 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
 <section id="compare">
   <div class="wrap">
     <h2>Lite vs Pro</h2>
-    <p class="lede">Pro contains everything in Lite and adds the layer the SDK does not give you. All Pro state lives in one SQLite file through <code>node:sqlite</code>: no extra service, no native build.</p>
-    <div class="table-wrap">
+    <p class="lede">Pro contains everything in Lite and adds the layer the SDK does not give you. All state the Pro layer adds lives in one SQLite file through <code>node:sqlite</code>: no extra service, no native build.</p>
+    <div class="table-wrap" role="region" aria-label="Lite vs Pro comparison" tabindex="0">
       <table>
+        <caption class="sr-only">Capabilities of the Lite and Pro kits</caption>
         <thead><tr><th scope="col">Capability</th><th scope="col">Lite</th><th scope="col">Pro</th></tr></thead>
         <tbody>
-          <tr><td>Validated config with <code>.env</code> loader</td><td class="c yes">yes</td><td class="c yes">yes</td></tr>
-          <tr><td>In-process tools, plus your own</td><td class="c yes">yes</td><td class="c yes">yes</td></tr>
-          <tr><td>Locked-down run wrapper, per-run turn and budget limits</td><td class="c yes">yes</td><td class="c yes">yes</td></tr>
-          <tr><td>Audit hook, cost report, CLI, CI</td><td class="c yes">yes</td><td class="c yes">yes</td></tr>
-          <tr><td>Budgets per day, month and customer, reserve-then-settle, warnings</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Circuit breaker that survives restarts</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Tool policy: ordered allow, deny and confirm rules with argument checks</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Audit log of every decision with redacted arguments and outcome</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Conversations that resume, transcript with cost per turn</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Prometheus metrics at <code>/metrics</code>, no dependency</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Eval harness: JSON suites, budgets, baseline regressions, weekly workflow</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>HTTP service with Bearer auth, admin CLI</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Docker, Compose, Fly.io and systemd recipes, operations handbook</td><td class="c no">–</td><td class="c yes">yes</td></tr>
-          <tr><td>Languages</td><td class="c">TypeScript, Python</td><td class="c">TypeScript<br><span class="small muted">Python planned</span></td></tr>
-          <tr><td>License</td><td class="c">MIT</td><td class="c">Commercial, one-time</td></tr>
-          <tr><td>Unit tests, all without an API key</td><td class="c">57 (TS), 57 (Python)</td><td class="c">129<br><span class="small muted">including the 57 from Lite</span></td></tr>
+          <tr><th scope="row">Validated config with <code>.env</code> loader</th><td class="c yes">yes</td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">In-process tools, plus your own</th><td class="c yes">yes</td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Locked-down run wrapper, per-run turn and budget limits</th><td class="c yes">yes</td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Audit hook, cost report, CLI, CI</th><td class="c yes">yes</td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Budgets per day, month and customer, reserve-then-settle, warnings</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Circuit breaker that survives restarts</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Tool policy: ordered allow, deny and confirm rules with argument checks</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Audit log of every decision with redacted arguments and outcome</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Conversations that resume, transcript with cost per turn</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Prometheus metrics at <code>/metrics</code>, no dependency</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Eval harness: JSON suites, budgets, baseline regressions, weekly workflow</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">HTTP service with Bearer auth, admin CLI</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Docker, Compose, Fly.io and systemd recipes, operations handbook</th><td class="c no"><span aria-hidden="true">–</span><span class="sr-only">no</span></td><td class="c yes">yes</td></tr>
+          <tr><th scope="row">Languages</th><td class="c">TypeScript, Python</td><td class="c">TypeScript<br><span class="small muted">Python planned</span></td></tr>
+          <tr><th scope="row">License</th><td class="c">MIT</td><td class="c">Commercial, one-time</td></tr>
+          <tr><th scope="row">Unit tests, all without an API key</th><td class="c">57 (TS), 57 (Python)</td><td class="c">129<br><span class="small muted">including the 57 from Lite</span></td></tr>
         </tbody>
       </table>
     </div>
@@ -234,22 +237,22 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
 <section id="pro">
   <div class="wrap">
     <h2>The Pro kit</h2>
-    <p class="lede">One-time purchase. Access to the private GitHub repository, a zip download and a license key, delivered within minutes. Updates for 12 months. Full refund within 14 days, no questions asked.</p>
+    <p class="lede">One-time purchase. Access to the private GitHub repository, a zip download and a license key, delivered after purchase. Updates for 12 months. Full refund within 14 days, no questions asked.</p>
     <div class="price">
       <div class="card">
-        <h3><span>Solo</span><span class="amount">39 USD</span></h3>
+        <h3><span>Solo</span> <span class="amount">39 USD</span></h3>
         <p>One person. Use it in any number of your own products, commercial or not.</p>
       </div>
       <div class="card">
-        <h3><span>Team</span><span class="amount">99 USD</span></h3>
+        <h3><span>Team</span> <span class="amount">99 USD</span></h3>
         <p>Up to five people in one organization. Repository access for up to five GitHub accounts.</p>
       </div>
     </div>
-    <div class="notice" role="status">
+    <div class="notice" role="note">
       <p><strong>Not on sale yet.</strong> Version 0.2.0 is complete and covered by 129 unit tests. The store opens shortly; until then, the Lite kit is the best place to start.</p>
-      <p><a href="https://github.com/forgekits/agent-sdk-kit-lite">Watch the Lite repository</a> to be notified when Pro is released.</p>
+      <p><a href="https://github.com/forgekits/agent-sdk-kit-lite">Watch the Lite repository</a> (Watch, Custom, Releases) to be notified when Pro is released.</p>
     </div>
-    <h3>Honest limits</h3>
+    <h3 id="limits">Honest limits</h3>
     <ul class="plain">
       <li>The kits are verified by unit tests that put a fake runner in place of the SDK. A complete run against the live API has not been made yet; that includes the confirm path of the tool policy, resumed conversations and the eval suite. The Docker image is built and health-checked in CI; the Fly.io and systemd recipes have not been deployed for real. The changelog says exactly what changed and when.</li>
       <li>Pro is TypeScript only. It needs Node.js 22.13 or later for <code>node:sqlite</code>.</li>
@@ -264,7 +267,7 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
     <h2>Questions</h2>
     <details>
       <summary>Is this a framework?</summary>
-      <p>No. Both kits are ordinary functions in a repository you own. There is no runtime, no plugin system and no abstraction over the SDK. If you want to change how a budget is reserved, you edit <code>budget.ts</code>.</p>
+      <p>No. The kits are ordinary functions in a repository you own. There is no runtime, no plugin system and no abstraction over the SDK. If you want to change how a budget is reserved, in Pro you edit <code>src/pro/budget.ts</code>.</p>
     </details>
     <details>
       <summary>Do I need an Anthropic API key?</summary>
@@ -272,11 +275,11 @@ agent-kit "What is (1200 * 1.081) / 12? Then remember that my rent is 1200."</co
     </details>
     <details>
       <summary>How are the claims on this page verified?</summary>
-      <p>Every feature named here is covered by a unit test that runs in CI without an API key: 57 tests in the TypeScript Lite kit, 57 in the Python Lite kit, 129 in Pro (which include the 57 from Lite). The Lite test suites are public; run <code>npm run check</code> or <code>pytest -q</code> after cloning.</p>
+      <p>The code features named here are covered by unit tests that run in CI without an API key: 57 tests in the TypeScript Lite kit, 57 in the Python Lite kit, 129 in Pro (which include the 57 from Lite). The deployment recipes and the operations handbook are documents, not code; what is not verified yet is listed under <a href="#limits">Honest limits</a>. The Lite test suites are public; run <code>npm run check</code> or <code>pytest -q</code> after cloning.</p>
     </details>
     <details>
       <summary>What does the Pro license allow?</summary>
-      <p>Use in any number of your own products and in work for clients, commercial or not, by the licensed people (one for Solo, up to five for Team). You may not resell or redistribute the kit itself, and its source code must not be made public, for example in a public repository. Updates are included for 12 months after purchase; you keep every version you received, and the kit keeps working after that. The full text is the <code>LICENSE</code> file in the repository.</p>
+      <p>Use in any number of your own products and in work for clients, commercial or not, by the licensed people (one for Solo, up to five for Team). You may not resell or redistribute the kit itself, and its source code must not be made public, for example in a public repository. Updates are included for 12 months after purchase; you keep every version you received, and the kit keeps working after that. The full text ships with the kit as the <code>LICENSE</code> file.</p>
     </details>
     <details>
       <summary>Is there a Python version of Pro?</summary>
