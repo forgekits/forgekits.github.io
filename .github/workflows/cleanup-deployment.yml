@@ -1,0 +1,24 @@
+name: One-off cleanup
+
+# Deletes one superseded, inactive Pages deployment record. Runs once, when this
+# file is added; the file is removed again right after.
+on:
+  push:
+    branches: [main]
+    paths: [".github/workflows/cleanup-deployment.yml"]
+
+permissions:
+  deployments: write
+
+jobs:
+  delete:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete the superseded deployment
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api --method DELETE "repos/${{ github.repository }}/deployments/8011049411"
+          echo "Remaining deployments:"
+          gh api "repos/${{ github.repository }}/deployments" --jq '.[] | "\(.id) \(.created_at)"'
