@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent SDK Kit Pro License – forgekits</title>
+<meta name="description" content="The full text of the Agent SDK Kit Pro License, as shipped with the kit.">
+<link rel="canonical" href="https://forgekits.github.io/license.html">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="avatar.png">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f7f7f5" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121316" media="(prefers-color-scheme: dark)">
+<style>
+:root{
+  --bg:#f7f7f5;--surface:#ffffff;--text:#1b1b1f;--muted:#5c5f66;--border:#e3e4e8;
+  --accent:#b5471c;--accent-ink:#ffffff;--accent-soft:#fbe9df;--code-bg:#f0f0ee;--ok:#2f7d4f;
+  --shadow:0 1px 2px rgba(0,0,0,.05);
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#121316;--surface:#1a1b1f;--text:#e8e8ea;--muted:#a0a3ab;--border:#2a2c32;
+    --accent:#f08a4b;--accent-ink:#1b1b1f;--accent-soft:#2b1f18;--code-bg:#1f2025;--ok:#6fcf97;
+    --shadow:none;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Ubuntu,"Helvetica Neue",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+code,pre,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;font-size:.92em}
+code{background:var(--code-bg);padding:.1em .35em;border-radius:4px}
+pre{background:var(--code-bg);border:1px solid var(--border);border-radius:8px;padding:1rem;overflow-x:auto;line-height:1.5;margin:0}
+pre code{background:none;padding:0;font-size:.88rem}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1rem}
+.skip{position:absolute;left:-999px;top:0;background:var(--surface);padding:.5rem 1rem;border:1px solid var(--border);z-index:10}
+.skip:focus{left:1rem;top:1rem}
+header.site{border-bottom:1px solid var(--border);background:var(--bg)}
+header.site .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:.9rem;padding-bottom:.9rem}
+.brand{display:flex;align-items:center;gap:.6rem;color:var(--text);text-decoration:none;font-weight:700;font-size:1.1rem}
+.brand svg{width:28px;height:28px;flex:none}
+nav ul{display:flex;gap:1.1rem;list-style:none;margin:0;padding:0;flex-wrap:wrap}
+nav a{color:var(--text);text-decoration:none;font-size:.95rem}
+nav a:hover{text-decoration:underline}
+section{padding:3.5rem 0;border-bottom:1px solid var(--border)}
+section:last-of-type{border-bottom:0}
+h1{font-size:clamp(2rem,5vw,3rem);line-height:1.15;margin:0 0 1rem;letter-spacing:-.01em}
+h2{font-size:clamp(1.5rem,3.2vw,2rem);line-height:1.2;margin:0 0 1rem;letter-spacing:-.01em}
+h3{font-size:1.15rem;margin:0 0 .5rem}
+.lede{font-size:1.2rem;color:var(--muted);max-width:44rem;margin:0 0 1.75rem}
+.muted{color:var(--muted)}
+.small{font-size:.9rem}
+.actions{display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.btn{display:inline-block;padding:.7rem 1.1rem;border-radius:8px;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none;line-height:1.2}
+.btn:hover{filter:brightness(1.05)}
+.btn.secondary{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.secondary:hover{border-color:var(--text);filter:none}
+.facts{display:flex;gap:1.5rem;flex-wrap:wrap;margin-top:1.75rem;color:var(--muted);font-size:.95rem}
+.facts span::before{content:"";display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--accent);margin-right:.5rem;vertical-align:middle}
+.grid{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:1.25rem;box-shadow:var(--shadow)}
+.card p:last-child{margin-bottom:0}
+.cols{display:grid;gap:1.5rem;grid-template-columns:repeat(auto-fit,minmax(18rem,1fr));align-items:start}
+ul.plain{padding-left:1.1rem;margin:0}
+ul.plain li{margin:.35rem 0}
+.table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:34rem;font-size:.95rem}
+th,td{text-align:left;padding:.65rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+th{font-weight:600;background:var(--code-bg)}
+tbody th{font-weight:400;background:none}
+tr:last-child td,tbody tr:last-child th{border-bottom:0}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+td.c{text-align:center;white-space:nowrap}
+.yes{color:var(--ok);font-weight:700}
+.no{color:var(--muted)}
+.price{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));margin:1.5rem 0}
+.price .card:only-child{max-width:26rem}
+.price .card h3{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.price .amount{font-size:1.6rem;font-weight:700;letter-spacing:-.01em}
+.notice{border-left:4px solid var(--accent);background:var(--accent-soft);padding:1rem 1.25rem;border-radius:0 8px 8px 0;margin:1.5rem 0}
+.notice p{margin:.25rem 0}
+details{border:1px solid var(--border);border-radius:8px;background:var(--surface);padding:0 1rem;margin:.6rem 0}
+summary{cursor:pointer;padding:.85rem 0;font-weight:600}
+details[open] summary{border-bottom:1px solid var(--border)}
+details p{margin:.9rem 0}
+footer.site{padding:2.5rem 0 3rem;color:var(--muted);font-size:.9rem}
+footer.site ul{display:flex;gap:1.25rem;flex-wrap:wrap;list-style:none;padding:0;margin:0 0 1rem}
+footer.site a{color:var(--text)}
+@media (max-width:40rem){
+  section{padding:2.5rem 0}
+  .lede{font-size:1.08rem}
+  pre{padding:.8rem}
+}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+pre.license{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--surface);font-size:.9rem;line-height:1.55;padding:1.25rem;max-width:52rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="forgekits home">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#b5471c"/><text x="32" y="43" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="700" fill="#fff" text-anchor="middle">fk</text></svg>
+      forgekits
+    </a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="/#lite">Lite kit</a></li>
+        <li><a href="/#pro">Pro kit</a></li>
+        <li><a href="/#faq">FAQ</a></li>
+        <li><a href="https://github.com/forgekits">GitHub</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section>
+  <div class="wrap">
+    <h1>Agent SDK Kit Pro License</h1>
+    <p class="lede">Version 1.0, 5 December 2026. This is the license of the paid Pro kit, word for word as in the <code>LICENSE</code> file that ships with it. The Lite kits are MIT licensed; their license is in each repository.</p>
+    <pre class="license" tabindex="0">Agent SDK Kit Pro License
+Version 1.0, 5 December 2026
+
+Copyright (c) 2026 forgekits. All rights reserved.
+
+This license covers Agent SDK Kit Pro: the source code, documentation and
+other files in this repository or download (the "Software"), in every version
+you receive under it. "forgekits" is the licensor. "You" are the person or
+organisation that bought a license. By using the Software you accept these
+terms.
+
+1. Who is licensed
+
+   Solo license: one individual.
+   Team license: up to five individuals who work for the same organisation,
+   as employees or contractors.
+
+   The license is non-exclusive, worldwide and perpetual. It cannot be
+   transferred or sublicensed, except that an organisation may reassign a
+   seat when a licensed individual leaves it. The license key you receive is
+   your proof of purchase.
+
+2. What you may do
+
+   a. Use, copy and modify the Software to build, run and maintain any number
+      of your own applications and services, commercial or not.
+   b. Use the Software in work you do for a client and deliver the resulting
+      application to that client, including the parts of the Software it
+      contains. The client may run and maintain that application. The client
+      does not get the right to use the Software as a starting point for
+      other projects.
+   c. Distribute and host applications built with the Software in compiled,
+      bundled or deployed form, for example as a container image or a hosted
+      service.
+
+3. What you may not do
+
+   a. Sell, publish, share or otherwise redistribute the Software, or a
+      modified version of it, as a kit, template, boilerplate, starter,
+      library, course material or any other product whose main value is the
+      Software itself, whether free or paid.
+   b. Make the source code of the Software, or substantial parts of it,
+      publicly available, for example in a public repository.
+   c. Give access to the Software to people who are not covered by your
+      license, other than under 2b.
+   d. Remove or alter copyright and license notices.
+
+4. Files shared with the Lite kit
+
+   Some files also appear in the MIT-licensed Lite kit at
+   https://github.com/forgekits/agent-sdk-kit-lite. Those files remain
+   available under the MIT license in that repository, and nothing here
+   limits what the MIT license allows you to do with them.
+
+5. Updates
+
+   Updates released within twelve months of your purchase are included. After
+   that you keep all rights to every version released during that period;
+   access to later versions may require a new purchase. forgekits intends to
+   keep the Software current with the Claude Agent SDK during that time but
+   does not promise a release schedule.
+
+6. Refunds
+
+   You can get a full refund within 14 days of purchase, without giving a
+   reason, through the merchant of record named on your receipt. A refund
+   ends your license: stop using the Software and delete your copies.
+
+7. Support
+
+   Questions and bug reports are answered on a best-effort basis through the
+   channels named in the README.
+
+8. Termination
+
+   If you break these terms, your license ends automatically. You must then
+   stop using the Software and delete your copies. Sections 9 and 10 continue
+   to apply.
+
+9. No warranty
+
+   The Software is provided "as is", without warranty of any kind, express or
+   implied, including fitness for a particular purpose and non-infringement.
+   You are responsible for testing what you build with it, for the cost of
+   the API calls your applications make and for complying with the terms of
+   the services you connect, including Anthropic's.
+
+10. Limitation of liability
+
+   To the extent the law allows, forgekits is not liable for indirect or
+   consequential damages, lost profits, lost data or API charges arising from
+   the use of the Software, and its total liability is limited to the amount
+   you paid for your license. Nothing in this license excludes liability that
+   cannot be excluded by law.
+
+11. Third-party components
+
+   Third-party components keep their own licenses. Runtime:
+   @anthropic-ai/claude-agent-sdk (copyright Anthropic PBC; use is subject to
+   Anthropic's legal agreements, see its LICENSE.md) and zod (MIT).
+   Development only: typescript (Apache-2.0), vitest, tsx, cross-env and
+   @types/node (MIT).
+
+12. General
+
+   This is the entire license for the Software. If a part of it cannot be
+   enforced, the rest stays in force. forgekits may publish new versions of
+   this license for future releases; the version shipped with a release
+   applies to that release.
+
+forgekits is independent and not affiliated with Anthropic. "Claude" is a
+trademark of Anthropic, PBC.</pre>
+    <p class="muted small" style="margin-top:1.5rem"><a href="/#pro">Back to the Pro kit</a></p>
+  </div>
+</section>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <ul>
+      <li><a href="/">forgekits</a></li>
+      <li><a href="https://github.com/forgekits">GitHub</a></li>
+      <li><a href="https://github.com/forgekits/agent-sdk-kit-lite/security/advisories/new">Security</a></li>
+    </ul>
+    <p>forgekits is independent and not affiliated with Anthropic. Claude is a trademark of Anthropic, PBC. This site sets no cookies and loads nothing from third parties.</p>
+  </div>
+</footer>
+</body>
+</html>
